@@ -21,6 +21,10 @@ require("lazy").setup({
     event = { "InsertEnter", "CmdlineEnter" },
     opts = {},
   },
+  {
+    "petertriho/nvim-scrollbar",
+    opts = {},
+  },
 })
 
 -- 日本語文章向け
