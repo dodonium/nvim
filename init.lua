@@ -14,6 +14,9 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
+-- leader key
+vim.g.mapleader = " "
+
 -- plugins
 require("lazy").setup({
   {
@@ -24,6 +27,32 @@ require("lazy").setup({
   {
     "petertriho/nvim-scrollbar",
     opts = {},
+  },
+  {
+    "nvim-telescope/telescope.nvim",
+    version = "*",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+    },
+    config = function()
+      local builtin = require("telescope.builtin")
+
+      -- 以前開いたファイル
+      vim.keymap.set("n", "<leader>fr", builtin.oldfiles,
+        { desc = "Recent files" })
+
+      -- 現在のディレクトリ以下からファイル名検索
+      vim.keymap.set("n", "<leader>ff", builtin.find_files,
+        { desc = "Find files" })
+
+      -- ファイル内容を全文検索
+      vim.keymap.set("n", "<leader>fg", builtin.live_grep,
+        { desc = "Live grep" })
+
+      -- 現在開いているバッファ
+      vim.keymap.set("n", "<leader>fb", builtin.buffers,
+        { desc = "Buffers" })
+    end,
   },
 })
 
