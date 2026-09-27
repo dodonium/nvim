@@ -61,4 +61,6 @@ vim.opt.formatoptions:append({ "m", "M" })
 vim.opt.wrap = true
 vim.opt.breakindent = true
 vim.opt.showbreak = "↪ "
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 vim.keymap.set("i", "jk", "<Esc>", { noremap = true, silent = true })
+vim.keymap.set("i", "kj", "<Esc>", { noremap = true, silent = true })
